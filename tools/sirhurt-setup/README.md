@@ -9,6 +9,8 @@ Download the latest build from
 <https://github.com/sixtysixx/hurtsir/releases/latest>, or build it yourself with
 `build.ps1` (see [Build it](#build-it)).
 
+Video tutorial: <https://r2.e-z.host/a466cf7c-0034-4d68-80d8-1c7ad54cf3c3/ha5mwoyd.mp4>
+
 ## What it does
 
 - scans the folder you started it from and the folder the exe lives in for a SirHurt
