@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X / Twitter Embed Fixer</title>
+<script src="https://unpkg.com/htmx.org@2.0.4"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #f7f7f7; color: #111; margin: 0; padding: 24px 16px; line-height: 1.5; }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  h1 { font-size: 18px; margin: 0 0 6px; letter-spacing: -0.2px; }
+  p.sub { font-size: 13px; color: #666; margin: 0 0 18px; }
+  .group { margin-bottom: 14px; }
+  label { display: block; font-size: 13px; font-weight: 600; color: #333; margin-bottom: 6px; }
+  input[type="url"], select { width: 100%; padding: 9px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; outline: none; }
+  input[type="url"]:focus, select:focus { border-color: #111; }
+  button { background: #111; color: #fff; border: none; border-radius: 8px; padding: 9px 16px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  button:hover { background: #333; }
+  button.secondary { background: #eee; color: #111; margin-left: 8px; padding: 9px 12px; font-size: 13px; }
+  button.secondary:hover { background: #ddd; }
+  .result { margin-top: 18px; padding: 16px; border: 1px solid #e5e5e5; border-radius: 10px; background: #fafafa; }
+  .result a { color: #0f6cbd; text-decoration: none; word-break: break-all; font-size: 14px; }
+  .result a:hover { text-decoration: underline; }
+  .result .copy { margin-top: 10px; }
+  .embed { margin-top: 12px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fff; }
+  .embed iframe { width: 100%; height: 460px; border: none; border-radius: 8px; display: block; }
+  .hint { font-size: 12px; color: #666; margin-top: 6px; }
+  .error { color: #b00020; background: #fdecec; border-color: #f5c6c6; }
+  code { font-size: 12px; background: #eee; padding: 1px 4px; border-radius: 4px; }
+  optgroup { font-size: 12px; color: #666; font-weight: normal; text-transform: uppercase; letter-spacing: 0.4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>X / Twitter Embed Fixer</h1>
+    <p class="sub">Paste a normal <code>x.com</code> or <code>twitter.com</code> status URL, pick a fixer domain, and get the embed URL.</p>
+    <form id="fixer-form" onsubmit="convert(event); return false;">
+      <div class="group">
+        <label>Tweet URL</label>
+        <input type="url" id="url" placeholder="https://x.com/username/status/1849237495..." required>
+      </div>
+      <div class="group">
+        <label>Fixer domain</label>
+        <select id="fixer">
+          <optgroup label="Normal embed fixers">
+            <option value="fxtwitter.com">fxtwitter.com</option>
+            <option value="fixupx.com">fixupx.com</option>
+            <option value="twittpr.com">twittpr.com</option>
+            <option value="vxtwitter.com">vxtwitter.com</option>
+            <option value="fixvx.com">fixvx.com</option>
+          </optgroup>
+          <optgroup label="Gallery view (g.)">
+            <option value="g.fxtwitter.com">g.fxtwitter.com</option>
+            <option value="g.fixupx.com">g.fixupx.com</option>
+          </optgroup>
+          <optgroup label="Direct media links (d.)">
+            <option value="d.fxtwitter.com">d.fxtwitter.com</option>
+            <option value="d.fixupx.com">d.fixupx.com</option>
+          </optgroup>
+          <optgroup label="Special fixers">
+            <option value="dxtwitter.com">dxtwitter.com — Lucario image</option>
+            <option value="uxtwitter.com">uxtwitter.com — random Pokémon on pride flag</option>
+            <option value="yxtwitter.com">yxtwitter.com — yuri (SFW)</option>
+            <option value="yurisex.com">yurisex.com — yuri (NSFW-ish)</option>
+            <option value="fxupx.com">fxupx.com — TF2 redirect</option>
+          </optgroup>
+          <optgroup label="Other fixers">
+            <option value="stupidpenisx.com">stupidpenisx.com</option>
+            <option value="megapenispoopenfarten.sex">megapenispoopenfarten.sex</option>
+            <option value="girlcockx.com">girlcockx.com</option>
+            <option value="boypussyx.com">boypussyx.com</option>
+            <option value="fixgirldix.com">fixgirldix.com</option>
+            <option value="kittycockx.com">kittycockx.com</option>
+            <option value="mpregx.com">mpregx.com</option>
+            <option value="pregnantmanx.com">pregnantmanx.com</option>
+            <option value="boycuntx.com">boycuntx.com</option>
+            <option value="cunnyx.com">cunnyx.com</option>
+            <option value="chudx.com">chudx.com</option>
+            <option value="yaoisex.com">yaoisex.com</option>
+            <option value="catgirlsex.com">catgirlsex.com</option>
+            <option value="hotyurisex.com">hotyurisex.com</option>
+            <option value="peepeepoopoodumdumtwitterx.org">peepeepoopoodumdumtwitterx.org</option>
+            <option value="yiffx.com">yiffx.com</option>
+            <option value="furryfeetx.com">furryfeetx.com</option>
+            <option value="faggotx.com">faggotx.com</option>
+            <option value="stupidfaggotlittlecocksuckerx.com">stupidfaggotlittlecocksuckerx.com</option>
+            <option value="niggerfaggotx.com">niggerfaggotx.com</option>
+            <option value="autistic.kids">autistic.kids</option>
+            <option value="lgb45.com">lgb45.com</option>
+            <option value="lilgayboy45.com">lilgayboy45.com</option>
+            <option value="hitlerx.com">hitlerx.com</option>
+            <option value="skibidix.com">skibidix.com</option>
+          </optgroup>
+        </select>
+        <p class="hint">g.* = gallery embed, d.* = direct media URL, everything else replaces the domain only.</p>
+      <div class="group" style="margin-bottom:0">
+        <button type="submit">Convert</button>
+        <button type="button" class="secondary" onclick="pickRandom()">Random</button>
+        <button type="button" class="secondary" onclick="clearOutput()">Clear</button>
+      </div>
+    </form>
+    <div id="output"></div>
+<script>
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function pickRandom() {
+  const select = document.getElementById('fixer');
+  const options = Array.from(select.options).filter(o => o.value);
+  const pick = options[Math.floor(Math.random() * options.length)];
+  select.value = pick.value;
+}
+function parseXUrl(input) {
+  const clean = input.trim().split(/[?#]/)[0]; // strip tracking params & fragments
+  const m = clean.match(/^(?:https?:\/\/)?(?:m\.|mobile\.|www\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,15})\/status\/(\d+)/);
+  return m ? { user: m[1], id: m[2] } : null;
+}
+
+function convert(evt) {
+  evt.preventDefault();
+  const input = document.getElementById('url').value;
+  const fixer = document.getElementById('fixer').value;
+  const out = document.getElementById('output');
+  const parsed = parseXUrl(input);
+  if (!parsed) {
+    out.innerHTML = '<div class="result error">Could not parse a status URL. Use a link like https://x.com/user/status/1234567890</div>';
+    return;
+  }
+  const converted = `https://${fixer}/${parsed.user}/status/${parsed.id}`;
+  out.innerHTML = `
+    <div class="result">
+      <div style="font-size:12px;color:#666;margin-bottom:6px">Converted embed URL</div>
+      <a href="${escapeHtml(converted)}" target="_blank" rel="noopener">${escapeHtml(converted)}</a>
+      <div class="copy"><button type="button" onclick="copyUrl(this)" data-url="${escapeHtml(converted)}">Copy URL</button></div>
+      <div class="embed"><iframe src="${escapeHtml(converted)}" referrerpolicy="no-referrer" loading="lazy" title="Embed preview"></iframe></div>
+      <p class="hint">Preview is best-effort: some fixers block framing. The link above always works.</p>
+    </div>`;
+}
+
+function copyUrl(btn) {
+  const url = btn.getAttribute('data-url');
+  navigator.clipboard.writeText(url).then(() => {
+    const old = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.textContent = old; }, 1200);
+  });
+}
+
+function clearOutput() {
+  document.getElementById('output').innerHTML = '';
+  document.getElementById('url').value = '';
+}
+</script>
+</body>
+</html>
