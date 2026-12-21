@@ -4,7 +4,7 @@ description: Download a specific Roblox build and put it in the Roblox Versions 
 ---
 
 :::Caution
-**Recommended Version (as of 12/12/2026):** [version-70bb79661b974de9 (latest, no need to downgrade unless youre on beta)](https://sirhurt.net/downgradetutorial.php?version=version-70bb79661b974de9)
+**Recommended Version (as of 12/21/2026):** [version-c1f9d027352b4852(latest, no need to downgrade unless youre on beta)](https://sirhurt.net/downgradetutorial.php?version=version-c1f9d027352b4852)
 :::
 
 SirHurt injects into the Roblox build that is installed on your machine, so a downgrade is a
